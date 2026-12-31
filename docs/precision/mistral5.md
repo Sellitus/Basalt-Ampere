@@ -57,7 +57,7 @@ Nothing is rounded twice: every MXFP8 tensor comes from the BF16 checkpoint in o
   the state in a different order from a window's scan (all of a row's dots together, the steps' coupling from the rows' inner
   products), so a prompt's states and a window's differ in the last FP32 bits; both are within 1e-6 of an FP64 reference.
 - **Indexer:** the scores that choose each row's best 2,048 keys use the FP8 indexer keys the release specifies; the attention
-  itself reads the FP8 key and value rows. Above 262,144 visible keys, eligible groups of 128 prompt
+  itself reads the key and value rows in the format `--kv` names. Above 262,144 visible keys, eligible groups of 128 prompt
   queries estimate a cutoff per row from a sample. Above 524,288 keys a single 32-query panel also qualifies.
   Each query scores every visible key and keeps a prefix of the score order, breaking ties by position.
   A short or overflowing list triggers full selection for that row. The chosen positions stay in ascending order.

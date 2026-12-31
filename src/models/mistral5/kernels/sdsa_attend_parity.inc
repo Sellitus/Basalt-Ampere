@@ -200,12 +200,12 @@ void test_attend_and_q8_parity(cudaStream_t st) {
                 for (int d = 0; d < kSdsaHeadDim; ++d) {
                     const double ref = acc[d] / sum; const size_t ii = ((size_t) r * kHeads + h) * kSdsaHeadDim + d;
                     const double er = std::fabs((double) hrows[ii] - ref);
-                    max_abs_mc = std::max(max_abs_mc, er);
-                    mc_bf16_diff = std::max(mc_bf16_diff, std::fabs((double) hrows[ii] - (double) h16[ii]));
+                    max_abs_mc = worse(max_abs_mc, er);
+                    mc_bf16_diff = worse(mc_bf16_diff, std::fabs((double) hrows[ii] - (double) h16[ii]));
                     if (r == 3) {
                         const double err = std::fabs((double) h1[(size_t) h * kSdsaHeadDim + d] - ref);
-                        max_abs = std::max(max_abs, err); max_rel = std::max(max_rel, err / (norm_max + 1e-2));
-                        max_abs_rows = std::max(max_abs_rows, er);
+                        max_abs = worse(max_abs, err); max_rel = worse(max_rel, err / (norm_max + 1e-2));
+                        max_abs_rows = worse(max_abs_rows, er);
                     }
                 }
             }
@@ -282,8 +282,8 @@ void test_attend_h8_parity(cudaStream_t st) {
             }
             for (int d = 0; d < kSdsaHeadDim; ++d) {
                 const double ref = acc[d] / sum;
-                max_abs = std::max(max_abs, std::fabs((double) h8[((size_t) 3 * kH8 + h) * kSdsaHeadDim + d] - ref));
-                max_abs_r = std::max(max_abs_r, std::fabs((double) hr8[((size_t) 3 * kH8 + h) * kSdsaHeadDim + d] - ref));
+                max_abs = worse(max_abs, std::fabs((double) h8[((size_t) 3 * kH8 + h) * kSdsaHeadDim + d] - ref));
+                max_abs_r = worse(max_abs_r, std::fabs((double) hr8[((size_t) 3 * kH8 + h) * kSdsaHeadDim + d] - ref));
             }
         }
         char msg[160];

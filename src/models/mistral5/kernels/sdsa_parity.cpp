@@ -25,6 +25,8 @@ using namespace basalt::models::mistral5;
 int g_fail = 0;
 
 void expect(bool ok, const char* what) { if (!ok) { std::printf("FAIL: %s\n", what); ++g_fail; } }
+// The larger of two errors. A NaN stays, so the tolerance check on the result fails.
+double worse(double worst, double err) { return std::isnan(worst) || worst >= err ? worst : err; }
 void ck(cudaError_t e, const char* what) { if (e != cudaSuccess) { std::printf("CUDA ERROR (%s): %s\n", what, cudaGetErrorString(e)); std::exit(1); } }
 std::vector<float> rnd(size_t n, float lo, float hi, unsigned seed) {
     std::mt19937 g(seed); std::uniform_real_distribution<float> d(lo, hi); std::vector<float> v(n);
@@ -664,8 +666,8 @@ void test_attend_stress(cudaStream_t st) {
                     for (int d = 0; d < kSdsaHeadDim; ++d) {
                         const double ref = acc[d] / sum; const size_t ii = ((size_t) r * H + h) * kSdsaHeadDim + d;
                         const double err = std::fabs((double) hr[ii] - ref);
-                        max_abs = std::max(max_abs, err); max_rel = std::max(max_rel, err / (nrm + 1e-3));
-                        bf_rel = std::max(bf_rel, std::fabs((double) hbf[ii] - ref) / (nrm + 1e-3));
+                        max_abs = worse(max_abs, err); max_rel = worse(max_rel, err / (nrm + 1e-3));
+                        bf_rel = worse(bf_rel, std::fabs((double) hbf[ii] - ref) / (nrm + 1e-3));
                     }
                 }
             }

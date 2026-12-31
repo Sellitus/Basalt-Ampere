@@ -15,7 +15,7 @@ Almost all of the loss comes from rounding the keys, which is why `k8v4` keeps t
 [quality suite](quality-suite.md); each row is paired with `fp8` on the same positions of the same 110 conversations (every fourth one
 and the seven longest, 136,323 rows), with an IQ3_S pack on two cards below sm_89 in peer mode.
 
-| Stored in 4 bits | Mean KLD over `fp8` | Top-1 agreement against `fp8` | PPL ratio |
+| Stored in 4 bits | Mean KLD, change from `fp8` | Top-1 agreement, change from `fp8` | PPL ratio to the reference |
 | --- | ---: | ---: | ---: |
 | nothing (`fp8`) | - | - | 1.0604 ± 0.0042 |
 | values (`k8v4`) | +0.00061 ± 0.00011 | +0.014 ± 0.038 points | 1.0610 ± 0.0041 |

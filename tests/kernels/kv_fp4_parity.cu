@@ -88,6 +88,11 @@ double group_error(const float* x, double s) {
 }
 
 int g_fail = 0;
+/// Equal as bits: zeros of different signs differ.
+bool same_bits(const std::vector<float>& a, const std::vector<float>& b) {
+    return a.size() == b.size() && std::memcmp(a.data(), b.data(), a.size() * sizeof(float)) == 0;
+}
+
 void expect(bool ok, const char* what) {
     std::printf("%s: %s\n", ok ? "OK" : "FAIL", what);
     g_fail += !ok;
@@ -170,9 +175,9 @@ int main() {
         for (int i = 0; i < kRow; ++i) v[i] *= 0.0625f;
     }
     turn_block<<<(unsigned) rows, kRow>>>(dx, df);
-    expect(host(df, count) == want, "kv4_hadamard256: the host's bits");
+    expect(same_bits(host(df, count), want), "kv4_hadamard256: the host's bits");
     turn_warp<<<(unsigned) rows, 32>>>(dx, df);
-    expect(host(df, count) == want, "kv4_hadamard256_warp: the host's bits");
+    expect(same_bits(host(df, count), want), "kv4_hadamard256_warp: the host's bits");
 
     check_scales<1>(x, dx, db, normal);
     check_scales<2>(x, dx, db, normal);

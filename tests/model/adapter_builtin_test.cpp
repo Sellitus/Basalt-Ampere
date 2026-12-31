@@ -319,7 +319,7 @@ int main(int argc, char** argv) {
         {"ernie55", {"fp8", "fp16"}, {}},
         {"gemma4", {"fp16", "fp8", "nvfp4"}, {}},
         {"glm5next", {}, {}},
-        {"mistral5", {"fp8", "int8"}, {}},
+        {"mistral5", {"fp8", "int8", "k8v4", "nvfp4"}, {"k8v4", "nvfp4"}},
         {"museglimmer", {"fp16", "fp8", "int8", "nvfp4", "zha"}, {"zha"}},
     };
     const auto names_of = [](const model::KvFormats& f, bool experimental_only) {

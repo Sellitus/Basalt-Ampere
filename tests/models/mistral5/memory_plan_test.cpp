@@ -129,8 +129,8 @@ int main() {
             named.kv = kv;
             basalt::model::MemoryPlan p;
             basalt::models::mistral5::plan_memory(named, p);
-            const bool taken = p.reason.empty() && p.kv == kv;
-            if (taken != (std::string(kv) != "k8v5")) {
+            const bool right = std::string(kv) == "k8v5" ? !p.reason.empty() : p.reason.empty() && p.kv == kv;
+            if (!right) {
                 std::fprintf(stderr, "--kv %s: plan kv '%s', reason '%s'\n", kv, p.kv.c_str(), p.reason.c_str());
                 ++failures;
             }
